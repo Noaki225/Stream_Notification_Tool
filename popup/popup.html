@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stream Notifications</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="header">
+        <h1>Live Streams</h1>
+        <button id="settingsBtn" title="設定">⚙️</button>
+    </div>
+
+    <div id="streamList" class="stream-list">
+        <!-- Stream items will be injected here -->
+        <div class="empty-state">Loading...</div>
+    </div>
+
+    <div class="footer">
+        <span id="lastUpdated">Updated: --:--</span>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

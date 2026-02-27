@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Stream Notification Settings</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    h1 {
+      border-bottom: 1px solid #ccc;
+      padding-bottom: 10px;
+    }
+
+    h2 {
+      margin-top: 30px;
+    }
+
+    .section {
+      margin-bottom: 20px;
+      padding: 15px;
+      border: 1px solid #eee;
+      border-radius: 5px;
+    }
+
+    .input-group {
+      margin-bottom: 15px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 5px;
+      font-weight: bold;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    button {
+      padding: 10px 15px;
+      cursor: pointer;
+      background-color: #0078d7;
+      color: white;
+      border: none;
+      border-radius: 4px;
+    }
+
+    button:hover {
+      background-color: #005a9e;
+    }
+
+    button.secondary {
+      background-color: #ccc;
+      color: #333;
+    }
+
+    button.secondary:hover {
+      background-color: #bbb;
+    }
+
+    button.danger {
+      background-color: #d9534f;
+    }
+
+    button.danger:hover {
+      background-color: #c9302c;
+    }
+
+    .status {
+      margin-left: 10px;
+      font-weight: bold;
+    }
+
+    .status.connected {
+      color: green;
+    }
+
+    .status.disconnected {
+      color: red;
+    }
+
+    ul#channelList {
+      list-style: none;
+      padding: 0;
+    }
+
+    ul#channelList li {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px;
+      border-bottom: 1px solid #eee;
+      align-items: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <h1>設定</h1>
+
+  <div class="section">
+    <h2>Twitch 設定</h2>
+    <div class="input-group">
+      <label for="twitchClientId">Twitch Client ID</label>
+      <input type="text" id="twitchClientId" placeholder="Twitch Developer Consoleで取得したClient IDを入力">
+    </div>
+    <div class="input-group">
+      <label>Redirect URI (Twitch Console設定用)</label>
+      <input type="text" id="redirectUriDisplay" readonly style="background-color: #f0f0f0; color: #555;">
+    </div>
+    <div class="input-group">
+      <button id="twitchLoginBtn">Twitchでログイン</button>
+      <button id="twitchLogoutBtn" class="secondary hidden">ログアウト</button>
+      <span id="twitchStatus" class="status disconnected">未接続</span>
+    </div>
+    <p><small>ログイン前にClient IDを保存してください。</small></p>
+    <button id="saveTwitchConfig">Client IDを保存</button>
+  </div>
+
+  <div class="section">
+    <h2>YouTube 設定</h2>
+    <div class="input-group">
+      <label for="youtubeApiKey">YouTube Data API Key</label>
+      <input type="text" id="youtubeApiKey" placeholder="Google Cloud Consoleで取得したAPI Keyを入力">
+    </div>
+    <button id="saveYoutubeConfig">API Keyを保存</button>
+
+    <h3>登録チャンネル管理</h3>
+    <div class="input-group">
+      <label for="newChannelId">チャンネルID または ハンドル名 (@name)</label>
+      <input type="text" id="newChannelId" placeholder="例: UC_x5XG1OV2P6uZZ5FSM9Ttw または @user">
+    </div>
+    <button id="addChannelBtn">チャンネル追加</button>
+    <p><small>※ハンドル名での追加はAPIコストがかかります。可能な限りチャンネルIDを入力してください。</small></p>
+
+    <ul id="channelList">
+      <!-- Channel items will be added here -->
+    </ul>
+  </div>
+
+  <script src="options.js"></script>
+</body>
+
+</html>
